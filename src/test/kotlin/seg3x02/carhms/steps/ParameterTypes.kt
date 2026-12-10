@@ -7,7 +7,7 @@ import java.time.LocalDate
 class ParameterTypes {
     /** Texte entre guillemets français : « Lac Pink » (peut être vide). */
     @ParameterType("«\\s*([^»]*?)\\s*»")
-    fun texte(value: String): String = value
+    fun texte(value: String?): String = value ?: ""
 
     @ParameterType("\\d{4}-\\d{2}-\\d{2}")
     fun date(value: String): LocalDate = LocalDate.parse(value)

@@ -7,4 +7,4 @@ Responsabilités :
 - cycle de vie : ouverte → complète ↔ ouverte → fermée / annulée ; « terminée » est calculé à partir de la date ;
 - historique des transitions (statut, auteur, heure, motif d'annulation).
 
-Concepts : `Hike` (agrégat), `HikeStatus`, `HikeLifecycleEvent`, `TrailSnapshot`.
+Concepts : `Hike` (agrégat), `HikeSchedule`, `Capacity`, `TrailSnapshot`, `StatusTransition`, `HikeStatus`, `HikeSearchCriteria` ; service `HikeSearchService` ; façade `HikeFacade`.

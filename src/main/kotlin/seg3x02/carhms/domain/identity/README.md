@@ -7,4 +7,4 @@ Responsabilités :
 - sessions, rôles (HIKER, ORGANIZER, ADMINISTRATOR) et autorisation ;
 - tout accès autre que la consultation des randonnées exige une authentification.
 
-Concepts : `UserAccount`, `Role`. Mise en œuvre prévue avec Spring Security.
+Concepts : `UserAccount` (agrégat), `PasswordHash`, `Role` ; façade `IdentityFacade`. Hachage via `application.services.PasswordHasher` (Spring Security au livrable 3).

@@ -7,4 +7,4 @@ Responsabilités :
 - places confirmées, liste d'attente ordonnée par heure d'inscription, promotion automatique du premier en attente ;
 - annulation d'une inscription.
 
-Concepts : `Registration` (agrégat), `RegistrationStatus` (CONFIRMED, WAITLISTED, CANCELLED), `EligibilityPolicy`.
+Concepts : `Registration` (agrégat), `RegistrationStatus` (CONFIRMED, WAITLISTED, CANCELLED), `ParticipantProfile`, `HikeOffering` ; services `EligibilityPolicy`, `WaitlistService` ; façade `RegistrationFacade`.

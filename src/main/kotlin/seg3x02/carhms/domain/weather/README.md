@@ -7,4 +7,4 @@ Responsabilités :
 - indiquer si de la pluie ou de la neige est prévue ;
 - tolérer l'indisponibilité du service (le rappel part sans avertissement).
 
-Concepts : `Forecast`, `WeatherService` (port).
+Concepts : `Forecast`, `Precipitation`. Le service externe est `application.services.WeatherService`.

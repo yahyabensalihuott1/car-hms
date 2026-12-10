@@ -1,8 +1,20 @@
 # CAR-HMS — Système de gestion des événements de randonnée du Cairn
 
-SEG 3502, automne 2026 — Livrable 1 (branche `contracts`) — Groupe 15.
+SEG 3502, automne 2026 — Groupe 15.
+
+- Livrable 1 : branche `contracts`.
+- Livrable 2 (domaine) : document [`docs/livrable2.md`](docs/livrable2.md).
 
 Backend Kotlin / Spring Boot (exigé par le club, section 2.3 de CAR-Req-01).
+
+## Exécuter les contrats
+
+```bash
+./gradlew test
+```
+
+Les 13 contrats Cucumber (72 scénarios) sont exécutés par `RunCucumberTest` ; le rapport HTML est produit dans `build/reports/cucumber.html`.
+Le workflow GitHub Actions `Contrats Cucumber` (déclenchement manuel) fait la même chose.
 
 ## Structure
 
@@ -11,7 +23,11 @@ Backend Kotlin / Spring Boot (exigé par le club, section 2.3 de CAR-Req-01).
 - `src/main/kotlin/seg3x02/carhms/application/usecases/` — une interface par cas d'utilisation
   (sauf Se connecter, Se déconnecter et Générer un rapport d'utilisation des sentiers).
 - `src/main/kotlin/seg3x02/carhms/application/dtos/queries/` — DTO de requête utilisés par les commandes.
+- `src/main/kotlin/seg3x02/carhms/application/usecases/implementation/` — implémentation de chaque commande (réalisations des cas d'utilisation).
+- `src/main/kotlin/seg3x02/carhms/application/services/` — services extérieurs au domaine (`EmailService`, `WeatherService`, `PasswordHasher`).
+- `src/main/kotlin/seg3x02/carhms/domain/common/` — noyau partagé et port `DomainEventEmitter`.
 - `src/test/resources/seg3x02/carhms/contracts/` — un contrat Cucumber par commande d'application.
+- `src/test/kotlin/seg3x02/carhms/steps/` — définitions d'étapes ; `src/test/kotlin/seg3x02/carhms/stubs/` — stubs des fabriques, dépôts et services.
 
 ## Correspondance commandes → contrats
 

@@ -8,4 +8,4 @@ Responsabilités :
 - ne retenir que les sentiers où la randonnée est permise ;
 - traduire difficulté, saison d'ouverture, secteur/zone et point de départ dans le langage du club.
 
-Concepts : `Trail`, `TrailDifficulty` (EASY, MODERATE, DIFFICULT, VERY_DIFFICULT), `Season`, `TrailCatalog` (port).
+Concepts : `Trail` (agrégat), `Season`, `StartingPoint` ; `TrailDifficulty` est dans le noyau partagé ; façade `TrailFacade`.

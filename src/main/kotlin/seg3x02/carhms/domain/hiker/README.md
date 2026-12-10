@@ -9,4 +9,4 @@ Responsabilités :
 - codes d'invitation à usage unique ;
 - certification de chef de randonnée et niveau d'organisateur.
 
-Concepts : `Hiker` (agrégat), `SkillLevel`, `MembershipStatus`, `Waiver`, `LeaderCertification`, `InvitationCode`.
+Concepts : `Hiker` (agrégat, avec l'entité `LeaderCertification`), `Email`, `PersonName`, `PhoneNumber`, `Address`, `EmergencyContact`, `Waiver`, `MembershipStatus`, `InvitationCode` (agrégat) ; `SkillLevel` est dans le noyau partagé ; façade `HikerFacade`.

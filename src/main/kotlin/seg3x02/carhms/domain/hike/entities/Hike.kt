@@ -71,6 +71,7 @@ class Hike(
 
     fun markReminderSent(now: LocalDateTime) {
         if (status == HikeStatus.CANCELLED) throw BusinessRuleException("Randonnée annulée")
+        if (hasStarted(now)) throw BusinessRuleException("La randonnée a commencé")
         if (reminderSentAt != null) throw BusinessRuleException("Rappel déjà envoyé")
         reminderSentAt = now
     }
