@@ -44,7 +44,7 @@ Fonctionnalité: S'inscrire à une randonnée
     Alors l'inscription est refusée
 
   Plan du scénario: Adhésion non active refusée
-    Soit l'adhésion de « Léa » est « <statut> »
+    Soit l'adhésion de « Léa » a été mise à « <statut> »
     Quand « Léa » s'inscrit à « Lac Pink »
     Alors l'inscription est refusée
 
