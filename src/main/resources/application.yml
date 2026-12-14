@@ -1,0 +1,61 @@
+# Configuration par défaut : base H2 en mémoire (développement).
+# Docker Compose fournit PostgreSQL, Mailpit et les URL des services externes par variables d'environnement.
+spring:
+  application:
+    name: car-hms
+  datasource:
+    url: ${DB_URL:jdbc:h2:mem:carhms;DB_CLOSE_DELAY=-1}
+    username: ${DB_USER:sa}
+    password: ${DB_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  mail:
+    host: ${MAIL_HOST:localhost}
+    port: ${MAIL_PORT:1025}
+    properties:
+      mail.smtp.connectiontimeout: 3000
+      mail.smtp.timeout: 3000
+      mail.smtp.writetimeout: 3000
+
+server:
+  port: 8080
+  servlet:
+    session:
+      timeout: 60m
+      cookie:
+        http-only: true
+        same-site: lax
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  health:
+    mail:
+      enabled: false
+
+carhms:
+  time-zone: America/Toronto
+  demo-data: ${DEMO_DATA:true}
+  mail:
+    from: "Club de randonnée Cairn <noreply@cairn.ca>"
+  weather:
+    # Open-Meteo. Mettre une URL invalide (ex. http://meteo-injoignable.invalid) pour simuler la panne.
+    base-url: ${WEATHER_BASE_URL:https://api.open-meteo.com}
+    timeout-seconds: 4
+  ncc:
+    base-url: ${NCC_BASE_URL:https://services2.arcgis.com}
+    timeout-seconds: 15
+    fallback-to-snapshot: true
+  scheduler:
+    close-cron: "0 * * * * *"          # Fermer une randonnée : chaque minute
+    reminder-cron: "0 0 8 * * *"        # Envoyer un rappel : chaque jour à 8 h (randonnées du lendemain)
+    retry-cron: "30 */5 * * * *"        # Réessayer les courriels non envoyés : toutes les 5 minutes
+    trail-sync-cron: "0 0 3 * * *"      # Synchroniser les sentiers de la CCN : chaque nuit à 3 h
+
+logging:
+  level:
+    seg3x02.carhms: INFO

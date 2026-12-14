@@ -10,7 +10,8 @@ object UseCaseOutcome {
 
     fun lastRefusalReason(): String? = reason.get()
 
-    internal fun clear() = reason.remove()
+    /** Remis à zéro au début de chaque requête Web et de chaque commande. */
+    fun clear() = reason.remove()
 
     internal fun refused(message: String?) = reason.set(message ?: "Opération refusée")
 }

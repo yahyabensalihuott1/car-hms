@@ -29,7 +29,7 @@ class RegisterHikerImpl(
         require(registration.password.length >= MIN_PASSWORD_LENGTH) { "Mot de passe trop court" }
         val hikerId = hikerFacade.registerHiker(
             invitationCode = registration.invitationCode,
-            email = Email(registration.email),
+            email = Email(registration.email.trim().lowercase()),
             name = PersonName(registration.firstName, registration.lastName),
             phone = PhoneNumber(registration.phone),
             address = with(registration.address) { Address(street, city, province, postalCode) },
@@ -41,7 +41,7 @@ class RegisterHikerImpl(
             now = now
         )
         identityFacade.createAccount(
-            hikerId, registration.email, PasswordHash(passwordHasher.hash(registration.password)), setOf(Role.HIKER), now
+            hikerId, registration.email.trim().lowercase(), PasswordHash(passwordHasher.hash(registration.password)), setOf(Role.HIKER), now
         )
         hikerId
     }
