@@ -11,7 +11,7 @@
 | **Livrable** | Livrable 3 : Infrastructure et système complet |
 | **Cours** | SEG 3502 — Projet de l'automne 2026 |
 | **Professeur** | Kalonji Kalala |
-| **Date** | _À compléter_ |
+| **Date** | 13/12/2026  |
 
 | Membre | Nom d'utilisateur GitHub | Numéro d'étudiant |
 | --- | --- | --- |
@@ -30,8 +30,8 @@ Ce document justifie l'architecture du système complet CAR-HMS : couches et ada
 
 | Membre | Tâches pour ce livrable | % du travail | Heures |
 | --- | --- | --- | --- |
-| Yahya Bensalih | Infrastructure du backend (persistance, sécurité, adaptateurs Web, services externes, planificateur), Docker Compose, README ; publication du code dans le dépôt | 50 % | _À compléter_ |
-| Mohamed Nefsi | Conception de l'expérience utilisateur (maquette filaire, storyboards), frontend, document du livrable | 50 % | _À compléter_ |
+| Yahya Bensalih | Infrastructure du backend (persistance, sécurité, adaptateurs Web, services externes, planificateur), Docker Compose, README ; publication du code dans le dépôt | 50 % | 30 h|
+| Mohamed Nefsi | Conception de l'expérience utilisateur (maquette filaire, storyboards), frontend, document du livrable | 50 % |30 h |
 
 Le travail a été réparti également. Comme Yahya Bensalih publie le code dans le dépôt, la plupart des commits sont à son nom ; l'historique ne reflète donc pas à lui seul la contribution de Mohamed Nefsi.
 
@@ -311,4 +311,4 @@ L'équipe déclare son usage selon les recommandations de <https://llm-guideline
 
 | Exécution | Lien |
 | --- | --- |
-| Contrats après les changements du livrable 3 | _À compléter : lien vers l'exécution_ |
+| Contrats après les changements du livrable 3 | https://github.com/yahyabensalihuott1/car-hms/actions/runs/49202180675 |
