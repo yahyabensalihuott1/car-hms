@@ -28,5 +28,12 @@ interface RegistrationFacade {
 
     fun countConfirmed(hikeId: UUID): Int
 
+    fun countWaitlisted(hikeId: UUID): Int
+
+    /** Inscriptions actives d'une randonnée : confirmées, puis liste d'attente dans l'ordre. */
+    fun activeRegistrations(hikeId: UUID): List<Registration>
+
     fun waitlistPosition(registrationId: UUID): Int?
+
+    fun registrationsOfHiker(hikerId: UUID): List<Registration>
 }

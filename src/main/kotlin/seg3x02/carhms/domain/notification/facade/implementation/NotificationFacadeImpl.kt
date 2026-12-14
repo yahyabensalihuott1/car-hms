@@ -47,6 +47,9 @@ class NotificationFacadeImpl(
         eventEmitter.emit(NotificationSent(notificationId, now))
     }
 
+    override fun unsentNotifications(): List<Notification> =
+        notificationRepository.findUnsent().sortedBy { it.createdAt }
+
     private fun prepare(to: Recipient, type: NotificationType, content: MessageContent, now: LocalDateTime): Notification {
         val notification = notificationFactory.createNotification(to, type, content, now)
         notificationRepository.save(notification)

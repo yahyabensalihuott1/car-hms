@@ -1,5 +1,6 @@
 package seg3x02.carhms.domain.hike.factories
 
+import seg3x02.carhms.domain.common.valueobjects.GeoPoint
 import seg3x02.carhms.domain.hike.entities.Hike
 import seg3x02.carhms.domain.hike.valueobjects.Capacity
 import seg3x02.carhms.domain.hike.valueobjects.HikeSchedule
@@ -16,6 +17,7 @@ interface HikeFactory {
         description: String,
         schedule: HikeSchedule,
         capacity: Capacity,
+        meetingPoint: GeoPoint?,
         now: LocalDateTime
     ): Hike
 }

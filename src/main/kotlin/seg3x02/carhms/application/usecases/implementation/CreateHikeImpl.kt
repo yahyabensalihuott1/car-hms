@@ -2,6 +2,7 @@ package seg3x02.carhms.application.usecases.implementation
 
 import seg3x02.carhms.application.dtos.queries.HikeCreateDto
 import seg3x02.carhms.application.usecases.CreateHike
+import seg3x02.carhms.domain.common.valueobjects.GeoPoint
 import seg3x02.carhms.domain.hike.facade.HikeFacade
 import seg3x02.carhms.domain.hike.valueobjects.TrailSnapshot
 import seg3x02.carhms.domain.hiker.facade.HikerFacade
@@ -38,7 +39,16 @@ class CreateHikeImpl(
             expectedDurationMinutes = hike.expectedDurationMinutes,
             registrationDeadline = hike.registrationDeadline,
             capacity = hike.capacity,
+            meetingPoint = meetingPointOf(hike),
             now = now
         )
+    }
+
+    private fun meetingPointOf(hike: HikeCreateDto): GeoPoint? {
+        val lat = hike.meetingPointLatitude
+        val lon = hike.meetingPointLongitude
+        if (lat == null && lon == null) return null
+        require(lat != null && lon != null) { "Point de rencontre incomplet" }
+        return GeoPoint(lat, lon)
     }
 }

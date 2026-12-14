@@ -20,3 +20,11 @@ interface WeatherService {
 interface PasswordHasher {
     fun hash(rawPassword: String): String
 }
+
+/**
+ * Service externe des sentiers de la CCN (ArcGIS). L'adaptateur traduit les données
+ * de la CCN dans le vocabulaire du club. Lance une exception si la CCN est indisponible.
+ */
+interface TrailCatalogService {
+    fun fetchTrails(): List<seg3x02.carhms.application.dtos.queries.TrailRecordDto>
+}

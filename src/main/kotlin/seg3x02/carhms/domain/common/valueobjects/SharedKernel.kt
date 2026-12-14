@@ -29,5 +29,23 @@ data class Actor(val userId: UUID?) {
     }
 }
 
+/** Point géographique (WGS 84), utilisé par les sentiers (tracé) et les randonnées (point de rencontre). */
+data class GeoPoint(val latitude: Double, val longitude: Double) {
+    init {
+        require(latitude in -90.0..90.0 && longitude in -180.0..180.0) { "Coordonnées invalides" }
+    }
+
+    /** Distance orthodromique en kilomètres (formule de haversine). */
+    fun distanceKmTo(other: GeoPoint): Double {
+        val r = 6371.0
+        val dLat = Math.toRadians(other.latitude - latitude)
+        val dLon = Math.toRadians(other.longitude - longitude)
+        val a = Math.sin(dLat / 2).let { it * it } +
+            Math.cos(Math.toRadians(latitude)) * Math.cos(Math.toRadians(other.latitude)) *
+            Math.sin(dLon / 2).let { it * it }
+        return 2 * r * Math.asin(Math.sqrt(a))
+    }
+}
+
 /** Violation d'une règle d'affaires détectée par le domaine. */
 class BusinessRuleException(message: String) : RuntimeException(message)

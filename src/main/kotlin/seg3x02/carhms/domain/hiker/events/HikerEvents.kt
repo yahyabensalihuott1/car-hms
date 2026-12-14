@@ -15,6 +15,12 @@ data class HikerRegistered(
     override val eventId: UUID = UUID.randomUUID()
 ) : DomainEvent
 
+data class InvitationCodeIssued(
+    val code: String,
+    override val occurredOn: LocalDateTime,
+    override val eventId: UUID = UUID.randomUUID()
+) : DomainEvent
+
 data class InvitationCodeUsed(
     val code: String,
     val hikerId: UUID,

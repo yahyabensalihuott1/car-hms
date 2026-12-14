@@ -2,6 +2,7 @@ package seg3x02.carhms.domain.hike.entities
 
 import seg3x02.carhms.domain.common.valueobjects.Actor
 import seg3x02.carhms.domain.common.valueobjects.BusinessRuleException
+import seg3x02.carhms.domain.common.valueobjects.GeoPoint
 import seg3x02.carhms.domain.hike.valueobjects.Capacity
 import seg3x02.carhms.domain.hike.valueobjects.HikeSchedule
 import seg3x02.carhms.domain.hike.valueobjects.HikeStatus
@@ -21,7 +22,8 @@ class Hike(
     val capacity: Capacity,
     status: HikeStatus,
     history: List<StatusTransition> = emptyList(),
-    reminderSentAt: LocalDateTime? = null
+    reminderSentAt: LocalDateTime? = null,
+    val meetingPoint: GeoPoint? = null
 ) {
     var status = status; private set
     var reminderSentAt = reminderSentAt; private set
@@ -30,7 +32,13 @@ class Hike(
 
     init {
         if (title.isBlank()) throw BusinessRuleException("Le titre est obligatoire")
+        if (meetingPoint != null && meetingPoint.distanceKmTo(trail.start) > MAX_MEETING_POINT_DISTANCE_KM) {
+            throw BusinessRuleException("Le point de rencontre doit être à au plus $MAX_MEETING_POINT_DISTANCE_KM km du départ du sentier")
+        }
     }
+
+    /** Point de rencontre choisi par l'organisateur, sinon le point de départ du sentier. */
+    val effectiveMeetingPoint: GeoPoint get() = meetingPoint ?: trail.start
 
     fun isOrganizedBy(userId: UUID): Boolean = organizerId == userId
     fun hasStarted(now: LocalDateTime): Boolean = !now.isBefore(schedule.start)
@@ -74,6 +82,10 @@ class Hike(
         if (hasStarted(now)) throw BusinessRuleException("La randonnée a commencé")
         if (reminderSentAt != null) throw BusinessRuleException("Rappel déjà envoyé")
         reminderSentAt = now
+    }
+
+    companion object {
+        const val MAX_MEETING_POINT_DISTANCE_KM = 10.0
     }
 
     private fun transition(to: HikeStatus, by: Actor, now: LocalDateTime, reason: String? = null) {

@@ -5,6 +5,8 @@ import seg3x02.carhms.domain.common.valueobjects.BusinessRuleException
 import seg3x02.carhms.domain.common.valueobjects.SkillLevel
 import seg3x02.carhms.domain.common.valueobjects.TrailDifficulty
 import seg3x02.carhms.domain.hiker.entities.Hiker
+import seg3x02.carhms.domain.hiker.entities.InvitationCode
+import seg3x02.carhms.domain.hiker.events.InvitationCodeIssued
 import seg3x02.carhms.domain.hiker.events.HikerProfileUpdated
 import seg3x02.carhms.domain.hiker.events.HikerRegistered
 import seg3x02.carhms.domain.hiker.events.InvitationCodeUsed
@@ -66,6 +68,17 @@ class HikerFacadeImpl(
     }
 
     override fun getHiker(hikerId: UUID): Hiker? = hikerRepository.find(hikerId)
+
+    override fun allHikers(): List<Hiker> = hikerRepository.findAll().sortedBy { it.name.lastName + " " + it.name.firstName }
+
+    override fun issueInvitationCode(code: String, now: LocalDateTime) {
+        if (code.isBlank()) throw BusinessRuleException("Code vide")
+        if (invitationCodeRepository.find(code) != null) throw BusinessRuleException("Code déjà existant")
+        invitationCodeRepository.save(InvitationCode(code))
+        eventEmitter.emit(InvitationCodeIssued(code, now))
+    }
+
+    override fun invitationCodes(): List<InvitationCode> = invitationCodeRepository.findAll().sortedBy { it.code }
 
     override fun canOrganize(hikerId: UUID, difficulty: TrailDifficulty, on: LocalDate): Boolean =
         hikerRepository.find(hikerId)?.canOrganize(difficulty, on) ?: false

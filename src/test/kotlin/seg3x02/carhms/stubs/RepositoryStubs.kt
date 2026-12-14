@@ -25,12 +25,14 @@ class HikerRepositoryStub : HikerRepository {
     override fun findByEmail(email: Email) = hikers.values.firstOrNull { it.email == email }
     override fun findByCertificateNumber(certificateNumber: String) =
         hikers.values.firstOrNull { it.certification?.certificateNumber == certificateNumber }
+    override fun findAll() = hikers.values.toList()
     override fun save(hiker: Hiker): Hiker { hikers[hiker.id] = hiker; return hiker }
 }
 
 class InvitationCodeRepositoryStub : InvitationCodeRepository {
     val codes = linkedMapOf<String, InvitationCode>()
     override fun find(code: String) = codes[code]
+    override fun findAll() = codes.values.toList()
     override fun save(code: InvitationCode): InvitationCode { codes[code.code] = code; return code }
 }
 
@@ -38,6 +40,8 @@ class TrailRepositoryStub : TrailRepository {
     val trails = linkedMapOf<UUID, Trail>()
     override fun find(id: UUID) = trails[id]
     override fun findByName(name: String) = trails.values.firstOrNull { it.name == name }
+    override fun findByNccId(nccId: String) = trails.values.firstOrNull { it.nccId == nccId }
+    override fun findAll() = trails.values.toList()
     override fun save(trail: Trail): Trail { trails[trail.id] = trail; return trail }
 }
 
@@ -52,6 +56,7 @@ class RegistrationRepositoryStub : RegistrationRepository {
     val registrations = linkedMapOf<UUID, Registration>()
     override fun find(id: UUID) = registrations[id]
     override fun findByHike(hikeId: UUID) = registrations.values.filter { it.hikeId == hikeId }
+    override fun findByHiker(hikerId: UUID) = registrations.values.filter { it.hikerId == hikerId }
     override fun save(registration: Registration): Registration {
         registrations[registration.id] = registration
         return registration
@@ -61,6 +66,7 @@ class RegistrationRepositoryStub : RegistrationRepository {
 class NotificationRepositoryStub : NotificationRepository {
     val notifications = linkedMapOf<UUID, Notification>()
     override fun find(id: UUID) = notifications[id]
+    override fun findUnsent() = notifications.values.filter { it.sentAt == null }
     override fun save(notification: Notification): Notification {
         notifications[notification.id] = notification
         return notification

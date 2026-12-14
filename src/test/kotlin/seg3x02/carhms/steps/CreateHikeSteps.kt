@@ -4,6 +4,7 @@ import io.cucumber.java.fr.Alors
 import io.cucumber.java.fr.Quand
 import io.cucumber.java.fr.Soit
 import seg3x02.carhms.application.dtos.queries.HikeCreateDto
+import seg3x02.carhms.domain.common.valueobjects.GeoPoint
 import seg3x02.carhms.domain.common.valueobjects.TrailDifficulty
 import seg3x02.carhms.domain.hiker.valueobjects.MembershipStatus
 import seg3x02.carhms.domain.trail.valueobjects.Season
@@ -88,9 +89,34 @@ class CreateHikeSteps(private val world: CarHmsWorld) {
         }
     }
 
+    @Quand("{texte} crée une randonnée sur {texte} avec le point de rencontre {coordonnee}, {coordonnee}")
+    fun createsWithMeetingPoint(organizer: String, trail: String, latitude: Double, longitude: Double) {
+        val trailId = world.trails[trail] ?: error("Sentier inconnu : $trail")
+        val start = defaultDate.atTime(9, 0)
+        world.lastId = world.createHike.createHike(
+            HikeCreateDto(
+                world.userId(organizer), trailId, "Randonnée de test", "Description", start, 120,
+                start.minusDays(2), 10, latitude, longitude
+            )
+        )
+    }
+
+    @Alors("le point de rencontre de la randonnée est {coordonnee}, {coordonnee}")
+    fun meetingPointIs(latitude: Double, longitude: Double) {
+        val hike = world.hikeRepository.find(world.lastId!!)!!
+        assertEquals(GeoPoint(latitude, longitude), hike.effectiveMeetingPoint)
+    }
+
+    @Alors("le point de rencontre de la randonnée est le point de départ du sentier")
+    fun meetingPointIsTrailStart() {
+        val hike = world.hikeRepository.find(world.lastId!!)!!
+        assertNull(hike.meetingPoint)
+        assertEquals(hike.trail.start, hike.effectiveMeetingPoint)
+    }
+
     @Alors("la randonnée reçoit un identifiant unique")
     fun hikeHasId() {
-        assertNotNull(world.lastId)
+        assertNotNull(world.lastId, "Refus : " + seg3x02.carhms.application.usecases.UseCaseOutcome.lastRefusalReason())
         assertNotNull(world.hikeRepository.find(world.lastId!!))
     }
 

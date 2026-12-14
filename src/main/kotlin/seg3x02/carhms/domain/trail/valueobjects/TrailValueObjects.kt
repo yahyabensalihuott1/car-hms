@@ -1,5 +1,6 @@
 package seg3x02.carhms.domain.trail.valueobjects
 
+import seg3x02.carhms.domain.common.valueobjects.GeoPoint
 import java.time.LocalDate
 import java.time.Month
 
@@ -15,8 +16,10 @@ data class Season(val firstMonth: Month, val lastMonth: Month) {
     companion object {
         val ALL_YEAR = Season(Month.JANUARY, Month.DECEMBER)
         val SUMMER = Season(Month.MAY, Month.OCTOBER)
-        val WINTER = Season(Month.DECEMBER, Month.MARCH)
+        val WINTER = Season(Month.NOVEMBER, Month.APRIL)
     }
 }
 
-data class StartingPoint(val name: String, val latitude: Double, val longitude: Double)
+data class StartingPoint(val name: String, val latitude: Double, val longitude: Double) {
+    val location: GeoPoint get() = GeoPoint(latitude, longitude)
+}

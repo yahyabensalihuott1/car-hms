@@ -11,5 +11,8 @@ data class HikeCreateDto(
     val startDateTime: LocalDateTime,
     val expectedDurationMinutes: Int,
     val registrationDeadline: LocalDateTime,
-    val capacity: Int
+    val capacity: Int,
+    /** Point de rencontre choisi sur la carte (bonus) ; nul = point de départ du sentier. */
+    val meetingPointLatitude: Double? = null,
+    val meetingPointLongitude: Double? = null
 )

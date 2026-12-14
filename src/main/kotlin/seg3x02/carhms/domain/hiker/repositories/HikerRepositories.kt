@@ -9,10 +9,12 @@ interface HikerRepository {
     fun find(id: UUID): Hiker?
     fun findByEmail(email: Email): Hiker?
     fun findByCertificateNumber(certificateNumber: String): Hiker?
+    fun findAll(): List<Hiker>
     fun save(hiker: Hiker): Hiker
 }
 
 interface InvitationCodeRepository {
     fun find(code: String): InvitationCode?
+    fun findAll(): List<InvitationCode>
     fun save(code: InvitationCode): InvitationCode
 }

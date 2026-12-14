@@ -9,6 +9,7 @@ import seg3x02.carhms.domain.registration.valueobjects.RegistrationStatus
 /** Service de domaine : règles d'admissibilité à une randonnée. */
 class EligibilityPolicy {
     fun check(participant: ParticipantProfile, offering: HikeOffering, existing: List<Registration>) {
+        if (participant.hikerId == offering.organizerId) throw BusinessRuleException("L'organisateur ne s'inscrit pas à sa propre randonnée")
         if (!participant.activeMember) throw BusinessRuleException("L'adhésion doit être active")
         if (!participant.skillLevel.canAttempt(offering.difficulty)) throw BusinessRuleException("Randonnée trop difficile")
         if (!offering.acceptsRegistrationChanges) throw BusinessRuleException("La randonnée n'accepte plus d'inscriptions")

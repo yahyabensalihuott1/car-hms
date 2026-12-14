@@ -20,3 +20,12 @@ data class TrailUsageReport(
     val confirmedParticipants: Int,
     val cancelledHikes: Int
 )
+
+/** Données d'une randonnée nécessaires au rapport (traduites depuis les sous-domaines Randonnées et Inscriptions). */
+data class HikeUsageRecord(
+    val trailId: UUID,
+    val trailName: String,
+    val date: LocalDate,
+    val cancelled: Boolean,
+    val confirmedParticipants: Int
+)

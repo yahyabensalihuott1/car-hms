@@ -94,6 +94,17 @@ class RegistrationFacadeImpl(
     override fun countConfirmed(hikeId: UUID): Int =
         waitlistService.confirmedCount(registrationRepository.findByHike(hikeId))
 
+    override fun registrationsOfHiker(hikerId: UUID): List<Registration> =
+        registrationRepository.findByHiker(hikerId).sortedByDescending { it.registeredAt }
+
+    override fun countWaitlisted(hikeId: UUID): Int =
+        waitlistService.waitlist(registrationRepository.findByHike(hikeId)).size
+
+    override fun activeRegistrations(hikeId: UUID): List<Registration> {
+        val all = registrationRepository.findByHike(hikeId)
+        return all.filter { it.status == RegistrationStatus.CONFIRMED }.sortedBy { it.registeredAt } + waitlistService.waitlist(all)
+    }
+
     override fun waitlistPosition(registrationId: UUID): Int? {
         val registration = registrationRepository.find(registrationId) ?: return null
         return waitlistService.positionOf(registration, registrationRepository.findByHike(registration.hikeId))

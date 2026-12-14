@@ -62,3 +62,8 @@ Fonctionnalité: S'inscrire à une randonnée
     Soit « Léa » a déjà une inscription « confirmée » à « Lac Pink »
     Quand « Léa » s'inscrit à « Lac Pink »
     Alors l'inscription est refusée
+
+  # Hypothèse H9 du livrable 1, appliquée au livrable 3.
+  Scénario: L'organisateur ne s'inscrit pas à sa propre randonnée
+    Quand l'organisateur de « Lac Pink » s'inscrit à sa propre randonnée
+    Alors l'inscription est refusée

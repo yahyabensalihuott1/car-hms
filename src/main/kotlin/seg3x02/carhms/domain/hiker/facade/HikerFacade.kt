@@ -3,6 +3,7 @@ package seg3x02.carhms.domain.hiker.facade
 import seg3x02.carhms.domain.common.valueobjects.SkillLevel
 import seg3x02.carhms.domain.common.valueobjects.TrailDifficulty
 import seg3x02.carhms.domain.hiker.entities.Hiker
+import seg3x02.carhms.domain.hiker.entities.InvitationCode
 import seg3x02.carhms.domain.hiker.valueobjects.Address
 import seg3x02.carhms.domain.hiker.valueobjects.Email
 import seg3x02.carhms.domain.hiker.valueobjects.EmergencyContact
@@ -30,6 +31,12 @@ interface HikerFacade {
     ): UUID
 
     fun getHiker(hikerId: UUID): Hiker?
+
+    fun allHikers(): List<Hiker>
+
+    fun issueInvitationCode(code: String, now: LocalDateTime)
+
+    fun invitationCodes(): List<InvitationCode>
 
     fun canOrganize(hikerId: UUID, difficulty: TrailDifficulty, on: LocalDate): Boolean
 

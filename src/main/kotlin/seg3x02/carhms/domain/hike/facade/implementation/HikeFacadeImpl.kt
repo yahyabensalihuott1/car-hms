@@ -3,6 +3,7 @@ package seg3x02.carhms.domain.hike.facade.implementation
 import seg3x02.carhms.domain.common.events.DomainEventEmitter
 import seg3x02.carhms.domain.common.valueobjects.Actor
 import seg3x02.carhms.domain.common.valueobjects.BusinessRuleException
+import seg3x02.carhms.domain.common.valueobjects.GeoPoint
 import seg3x02.carhms.domain.hike.entities.Hike
 import seg3x02.carhms.domain.hike.events.HikeBecameFull
 import seg3x02.carhms.domain.hike.events.HikeCancelled
@@ -37,17 +38,21 @@ class HikeFacadeImpl(
         expectedDurationMinutes: Int,
         registrationDeadline: LocalDateTime,
         capacity: Int,
+        meetingPoint: GeoPoint?,
         now: LocalDateTime
     ): UUID {
         val schedule = HikeSchedule(start, expectedDurationMinutes, registrationDeadline)
         if (!start.isAfter(now)) throw BusinessRuleException("La randonnée doit être dans le futur")
-        val hike = hikeFactory.createHike(organizerId, trail, title, description, schedule, Capacity(capacity), now)
+        if (!registrationDeadline.isAfter(now)) throw BusinessRuleException("La date limite doit être après la création (H11)")
+        val hike = hikeFactory.createHike(organizerId, trail, title, description, schedule, Capacity(capacity), meetingPoint, now)
         hikeRepository.save(hike)
         eventEmitter.emit(HikeCreated(hike.id, organizerId, trail.trailId, now))
         return hike.id
     }
 
     override fun getHike(hikeId: UUID): Hike? = hikeRepository.find(hikeId)
+
+    override fun allHikes(): List<Hike> = hikeRepository.findAll().sortedBy { it.schedule.start }
 
     override fun searchHikes(criteria: HikeSearchCriteria): List<Hike> =
         searchService.select(hikeRepository.findAll(), criteria)

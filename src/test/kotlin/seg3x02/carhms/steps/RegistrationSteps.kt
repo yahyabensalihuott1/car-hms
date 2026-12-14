@@ -99,6 +99,13 @@ class RegistrationSteps(private val world: CarHmsWorld) {
         world.lastId = world.signUpForHike.signUpForHike(SignUpDto(world.userId(hiker), world.hikes[hike]!!))
     }
 
+    @Quand("l'organisateur de {texte} s'inscrit à sa propre randonnée")
+    fun organizerSignsUpForOwnHike(hike: String) {
+        val h = world.hike(hike)
+        world.currentHikeName = hike
+        world.lastId = world.signUpForHike.signUpForHike(SignUpDto(h.organizerId, h.id))
+    }
+
     @Quand("{texte} annule son inscription à {texte}")
     fun cancelsOwnRegistration(hiker: String, hike: String) {
         val registration = world.registrationOf(hiker, hike)

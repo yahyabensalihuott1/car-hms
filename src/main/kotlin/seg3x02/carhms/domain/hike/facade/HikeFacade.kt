@@ -1,6 +1,7 @@
 package seg3x02.carhms.domain.hike.facade
 
 import seg3x02.carhms.domain.common.valueobjects.Actor
+import seg3x02.carhms.domain.common.valueobjects.GeoPoint
 import seg3x02.carhms.domain.hike.entities.Hike
 import seg3x02.carhms.domain.hike.valueobjects.HikeSearchCriteria
 import seg3x02.carhms.domain.hike.valueobjects.TrailSnapshot
@@ -18,10 +19,12 @@ interface HikeFacade {
         expectedDurationMinutes: Int,
         registrationDeadline: LocalDateTime,
         capacity: Int,
+        meetingPoint: GeoPoint?,
         now: LocalDateTime
     ): UUID
 
     fun getHike(hikeId: UUID): Hike?
+    fun allHikes(): List<Hike>
     fun searchHikes(criteria: HikeSearchCriteria): List<Hike>
     fun markFull(hikeId: UUID, now: LocalDateTime)
     fun reopen(hikeId: UUID, now: LocalDateTime)

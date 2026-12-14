@@ -92,14 +92,14 @@ class CarHmsWorld {
 
     // --- Façades du domaine ---
     val hikerFacade = HikerFacadeImpl(hikerFactory, hikerRepository, invitationCodeRepository, events)
-    val trailFacade = TrailFacadeImpl(trailRepository)
+    val trailFacade = TrailFacadeImpl(trailFactory, trailRepository, events)
     val hikeFacade = HikeFacadeImpl(hikeFactory, hikeRepository, events)
     val registrationFacade = RegistrationFacadeImpl(registrationFactory, registrationRepository, events)
     val notificationFacade = NotificationFacadeImpl(NotificationFactoryStub(), notificationRepository, events)
     val identityFacade = IdentityFacadeImpl(accountFactory, accountRepository, events)
 
     // --- Cas d'utilisation (couche application) ---
-    val browseHikes = BrowseHikesImpl(hikeFacade, hikerFacade, registrationFacade)
+    val browseHikes = BrowseHikesImpl(hikeFacade, hikerFacade, registrationFacade, trailFacade, identityFacade, clock)
     val registerHiker = RegisterHikerImpl(hikerFacade, identityFacade, passwordHasher, clock)
     val signUpForHike = SignUpForHikeImpl(hikerFacade, hikeFacade, registrationFacade, notificationFacade, emailService, clock)
     val cancelSignUp = CancelSignUpImpl(hikerFacade, hikeFacade, registrationFacade, notificationFacade, emailService, clock)
@@ -228,7 +228,7 @@ class CarHmsWorld {
     ): Hike {
         val copy = Hike(
             hike.id, hike.organizerId, hike.trail, hike.title, hike.description, schedule, hike.capacity,
-            status, hike.history, hike.reminderSentAt
+            status, hike.history, hike.reminderSentAt, hike.meetingPoint
         )
         hikeRepository.save(copy)
         return copy

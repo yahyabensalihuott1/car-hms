@@ -6,5 +6,6 @@ import java.util.UUID
 interface RegistrationRepository {
     fun find(id: UUID): Registration?
     fun findByHike(hikeId: UUID): List<Registration>
+    fun findByHiker(hikerId: UUID): List<Registration>
     fun save(registration: Registration): Registration
 }

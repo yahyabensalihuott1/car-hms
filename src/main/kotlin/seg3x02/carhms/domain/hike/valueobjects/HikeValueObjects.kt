@@ -1,6 +1,7 @@
 package seg3x02.carhms.domain.hike.valueobjects
 
 import seg3x02.carhms.domain.common.valueobjects.Actor
+import seg3x02.carhms.domain.common.valueobjects.GeoPoint
 import seg3x02.carhms.domain.common.valueobjects.TrailDifficulty
 import java.time.LocalDateTime
 import java.util.UUID
@@ -43,7 +44,9 @@ data class TrailSnapshot(
     val startingPoint: String,
     val latitude: Double,
     val longitude: Double
-)
+) {
+    val start: GeoPoint get() = GeoPoint(latitude, longitude)
+}
 
 /** Élément de l'historique du cycle de vie d'une randonnée. */
 data class StatusTransition(

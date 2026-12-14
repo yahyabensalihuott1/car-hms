@@ -21,14 +21,19 @@ class IdentityFacadeImpl(
 ) : IdentityFacade {
 
     override fun createAccount(userId: UUID, email: String, passwordHash: PasswordHash, roles: Set<Role>, now: LocalDateTime) {
-        if (accountRepository.findByEmail(email) != null) throw BusinessRuleException("Compte déjà existant")
-        val account = accountFactory.createAccount(userId, email, passwordHash, roles)
+        val normalized = email.trim().lowercase()
+        if (accountRepository.findByEmail(normalized) != null) throw BusinessRuleException("Compte déjà existant")
+        val account = accountFactory.createAccount(userId, normalized, passwordHash, roles)
         accountRepository.save(account)
-        eventEmitter.emit(UserAccountCreated(userId, email, now))
+        eventEmitter.emit(UserAccountCreated(userId, normalized, now))
     }
 
     override fun hasRole(userId: UUID, role: Role): Boolean =
         accountRepository.find(userId)?.hasRole(role) ?: false
+
+    override fun getAccount(userId: UUID): UserAccount? = accountRepository.find(userId)
+
+    override fun findAccountByEmail(email: String): UserAccount? = accountRepository.findByEmail(email.trim().lowercase())
 
     override fun grantRole(userId: UUID, role: Role, now: LocalDateTime) {
         val account = load(userId)

@@ -15,7 +15,8 @@ data class HikeOffering(
     val hikeId: UUID,
     val difficulty: TrailDifficulty,
     val capacity: Int,
-    val acceptsRegistrationChanges: Boolean
+    val acceptsRegistrationChanges: Boolean,
+    val organizerId: UUID? = null
 )
 
 data class SignUpOutcome(

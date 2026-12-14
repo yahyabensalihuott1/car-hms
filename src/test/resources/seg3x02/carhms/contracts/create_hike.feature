@@ -56,3 +56,22 @@ Fonctionnalité: Créer une randonnée
     Soit un randonneur connecté « Léa » sans certification
     Quand « Léa » crée une randonnée sur « Lac-Pink » le 2027-06-12
     Alors la création est refusée
+
+  # Livrable 3, fonctionnalité bonus « Carte de randonnée » : point de rencontre choisi sur la carte.
+  Scénario: Point de rencontre choisi sur la carte
+    Quand « Omar » crée une randonnée sur « Lac-Pink » avec le point de rencontre 45.5097, -75.8098
+    Alors la randonnée reçoit un identifiant unique
+    Et le point de rencontre de la randonnée est 45.5097, -75.8098
+
+  Scénario: Sans point de rencontre choisi, le point de départ du sentier est utilisé
+    Quand « Omar » crée une randonnée sur « Lac-Pink »
+    Alors la randonnée reçoit un identifiant unique
+    Et le point de rencontre de la randonnée est le point de départ du sentier
+
+  Scénario: Point de rencontre aux coordonnées invalides refusé
+    Quand « Omar » crée une randonnée sur « Lac-Pink » avec le point de rencontre 95.0, -75.8098
+    Alors la création est refusée
+
+  Scénario: Point de rencontre à plus de 10 km du départ du sentier refusé
+    Quand « Omar » crée une randonnée sur « Lac-Pink » avec le point de rencontre 45.4215, -75.6972
+    Alors la création est refusée

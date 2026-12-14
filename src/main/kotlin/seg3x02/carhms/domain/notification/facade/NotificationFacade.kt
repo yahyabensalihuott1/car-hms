@@ -18,4 +18,7 @@ interface NotificationFacade {
     fun prepareHikeCancellationNotice(to: Recipient, hikeTitle: String, reason: String, now: LocalDateTime): Notification
     fun prepareReminder(to: Recipient, details: HikeReminderDetails, forecast: Forecast?, now: LocalDateTime): Notification
     fun markSent(notificationId: UUID, now: LocalDateTime)
+
+    /** Courriels préparés dont l'envoi a échoué (file de réessai, H22). */
+    fun unsentNotifications(): List<Notification>
 }

@@ -6,4 +6,5 @@ import java.util.UUID
 interface NotificationRepository {
     fun find(id: UUID): Notification?
     fun save(notification: Notification): Notification
+    fun findUnsent(): List<Notification>
 }

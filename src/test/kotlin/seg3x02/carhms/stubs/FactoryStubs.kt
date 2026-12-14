@@ -1,6 +1,7 @@
 package seg3x02.carhms.stubs
 
 import seg3x02.carhms.domain.common.valueobjects.Actor
+import seg3x02.carhms.domain.common.valueobjects.GeoPoint
 import seg3x02.carhms.domain.common.valueobjects.SkillLevel
 import seg3x02.carhms.domain.common.valueobjects.TrailDifficulty
 import seg3x02.carhms.domain.hike.entities.Hike
@@ -58,16 +59,19 @@ class HikerFactoryStub : HikerFactory {
 class TrailFactoryStub : TrailFactory {
     override fun createTrail(
         nccId: String, name: String, difficulty: TrailDifficulty, season: Season,
-        startingPoint: StartingPoint, sector: String, hikingAllowed: Boolean
-    ) = Trail(UUID.randomUUID(), nccId, name, difficulty, season, startingPoint, sector, hikingAllowed)
+        startingPoint: StartingPoint, sector: String, hikingAllowed: Boolean, route: List<List<GeoPoint>>
+    ) = Trail(UUID.randomUUID(), nccId, name, difficulty, season, startingPoint, sector, hikingAllowed, route)
 }
 
 class HikeFactoryStub : HikeFactory {
     override fun createHike(
         organizerId: UUID, trail: TrailSnapshot, title: String, description: String,
-        schedule: HikeSchedule, capacity: Capacity, now: LocalDateTime
+        schedule: HikeSchedule, capacity: Capacity, meetingPoint: GeoPoint?, now: LocalDateTime
     ): Hike {
-        val hike = Hike(UUID.randomUUID(), organizerId, trail, title, description, schedule, capacity, HikeStatus.OPEN)
+        val hike = Hike(
+            UUID.randomUUID(), organizerId, trail, title, description, schedule, capacity, HikeStatus.OPEN,
+            meetingPoint = meetingPoint
+        )
         hike.recordCreation(Actor.user(organizerId), now)
         return hike
     }
