@@ -30,13 +30,21 @@ class MessageComposer {
     fun reminder(to: Recipient, details: HikeReminderDetails, forecast: Forecast?): MessageContent {
         val warning = forecast?.hasRainOrSnow == true
         val body = buildString {
-            append("Bonjour ${to.name}, rappel : « ${details.title} » le ${details.start.format(dateFormat)} ")
-            append("à ${details.start.format(timeFormat)}, sentier ${details.trailName}, point de départ ${details.startingPoint}.")
+            appendLine("Bonjour ${to.name},")
+            appendLine()
+            appendLine("Rappel de votre randonnée « ${details.title} » :")
+            appendLine("- Date : ${details.start.format(dateFormat)}")
+            appendLine("- Heure de début : ${details.start.format(timeFormat)}")
+            appendLine("- Sentier : ${details.trailName}")
+            appendLine("- Point de départ : ${details.startingPoint}")
             if (warning) {
                 val kind = if (forecast!!.precipitation == Precipitation.SNOW) "de la neige" else "de la pluie"
-                append(" Avertissement météo : $kind est prévue au point de départ.")
+                appendLine()
+                appendLine("Avertissement météo : $kind est prévue au point de départ. Prévoyez l'équipement adapté.")
             }
+            appendLine()
+            append("Bonne randonnée !")
         }
-        return MessageContent("Rappel : ${details.title} demain", body, warning)
+        return MessageContent("Rappel pour demain : ${details.title}", body, warning)
     }
 }

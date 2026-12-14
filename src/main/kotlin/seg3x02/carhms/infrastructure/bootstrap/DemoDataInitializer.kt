@@ -88,7 +88,7 @@ class DemoDataInitializer(
             ?.let { id -> listOf(lea, sam).forEach { signUpForHike.signUpForHike(SignUpDto(it, id)) } }
 
         val inTwoWeeks = today.plusDays(14).atTime(9, 30)
-        hike(omar, "Grande boucle des crêtes", inTwoWeeks, inTwoWeeks.minusDays(3), 12, listOf("Western", "Mont King", "Lusk"), meetingOffset = true)
+        hike(omar, "Grande boucle des crêtes", inTwoWeeks, inTwoWeeks.minusDays(3), 12, listOf("Lusk", "Biopace", "Bradley"), meetingOffset = true)
 
         val inThreeDays = today.plusDays(3).atTime(10, 0)
         hike(omar, "Inscriptions bientôt fermées", inThreeDays, now.plusMinutes(5), 8, listOf("Pionniers", "Camp Fortune", "Cascade"))

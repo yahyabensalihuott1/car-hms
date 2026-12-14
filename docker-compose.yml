@@ -1,0 +1,51 @@
+# CAR-HMS : docker compose up --build
+# Application : http://localhost:4200 · Courriels (Mailpit) : http://localhost:8025 · API : http://localhost:8080
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: carhms
+      POSTGRES_USER: carhms
+      POSTGRES_PASSWORD: carhms
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U carhms -d carhms"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  mailpit:
+    image: axllent/mailpit:v1.21
+    ports:
+      - "8025:8025"   # interface Web des courriels envoyés
+
+  backend:
+    build: .
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/carhms
+      DB_USER: carhms
+      DB_PASSWORD: carhms
+      MAIL_HOST: mailpit
+      MAIL_PORT: "1025"
+      # Pour simuler la panne du service météo : WEATHER_BASE_URL=http://meteo-injoignable.invalid docker compose up -d backend
+      WEATHER_BASE_URL: ${WEATHER_BASE_URL:-https://api.open-meteo.com}
+      NCC_BASE_URL: ${NCC_BASE_URL:-https://services2.arcgis.com}
+      TZ: America/Toronto
+    depends_on:
+      db:
+        condition: service_healthy
+      mailpit:
+        condition: service_started
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      - backend
+    ports:
+      - "4200:80"
+
+volumes:
+  db-data:
