@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 1590" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <defs>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#c9c9c9" stroke-width="2"/>
+    </pattern>
+    <style>
+      .frame { fill: #ffffff; stroke: #333; stroke-width: 2; }
+      .bar { fill: #d6d6d6; stroke: #555; }
+      .box { fill: #f2f2f2; stroke: #777; stroke-width: 1.2; }
+      .field { fill: #ffffff; stroke: #888; }
+      .btn { fill: #9a9a9a; stroke: #555; }
+      .btn2 { fill: #ffffff; stroke: #555; }
+      .map { fill: url(#hatch); stroke: #666; }
+      .t { fill: #222; }
+      .h { fill: #111; font-weight: bold; font-size: 15px; }
+      .title { fill: #111; font-weight: bold; font-size: 20px; }
+      .s { fill: #555; font-size: 11px; }
+      .w { fill: #fff; font-weight: bold; }
+      .note { fill: #fff; stroke: #c2410c; stroke-width: 1.5; }
+      .nn { fill: #c2410c; font-weight: bold; font-size: 12px; }
+      .line { stroke: #888; stroke-width: 1; }
+    </style>
+  </defs>
+  <rect width="1240" height="1590" fill="#f7f7f7"/>
+  <text x="20" y="32" class="title">Maquette filaire de CAR-HMS — composants et disposition</text>
+  <text x="20" y="52" class="s">Gabarit commun : (1) en-tête avec navigation selon le rôle, (2) zone de contenu, (3) pied de page. Les numéros orange renvoient à la légende de chaque écran.</text>
+
+  <!-- ================= A. Parcourir les randonnées ================= -->
+  <text x="20" y="88" class="h">A. Parcourir les randonnées (public)</text>
+  <rect x="20" y="98" width="1200" height="440" class="frame"/>
+  <rect x="20" y="98" width="1200" height="44" class="bar"/>
+  <text x="38" y="126" class="t" font-weight="bold">▲ Club Cairn</text>
+  <rect x="170" y="110" width="90" height="22" class="btn2"/><text x="182" y="125" class="t">Randonnées</text>
+  <rect x="270" y="110" width="300" height="22" class="box"/><text x="280" y="125" class="s">liens selon le rôle (randonneur, organisateur, admin)</text>
+  <rect x="1000" y="108" width="95" height="26" class="btn2"/><text x="1012" y="126" class="t">S'enregistrer</text>
+  <rect x="1105" y="108" width="100" height="26" class="btn"/><text x="1115" y="126" class="w">Se connecter</text>
+  <circle cx="1214" cy="102" r="9" class="note"/><text x="1210" y="106" class="nn">1</text>
+
+  <text x="50" y="176" class="title">Randonnées</text>
+  <rect x="50" y="192" width="1140" height="92" class="box"/>
+  <text x="66" y="212" class="t">Sentier</text><rect x="66" y="220" width="260" height="26" class="field"/>
+  <text x="346" y="212" class="t">Date</text><rect x="346" y="220" width="200" height="26" class="field"/>
+  <text x="566" y="212" class="t">Difficulté</text><rect x="566" y="220" width="200" height="26" class="field"/><text x="740" y="238" class="s">▾</text>
+  <rect x="66" y="254" width="96" height="24" class="btn"/><text x="80" y="271" class="w">Rechercher</text>
+  <rect x="170" y="254" width="104" height="24" class="btn2"/><text x="180" y="271" class="t">Réinitialiser</text>
+  <rect x="286" y="258" width="14" height="14" class="field"/><text x="306" y="270" class="t">Adaptées à mon niveau (randonneur connecté)</text>
+  <circle cx="1180" cy="200" r="9" class="note"/><text x="1176" y="204" class="nn">2</text>
+
+  <g>
+    <rect x="50" y="300" width="270" height="210" class="box"/>
+    <rect x="335" y="300" width="270" height="210" class="box"/>
+    <rect x="620" y="300" width="270" height="210" class="box"/>
+    <rect x="905" y="300" width="270" height="210" class="box"/>
+  </g>
+  <g class="t">
+    <rect x="64" y="314" width="60" height="18" rx="9" class="btn2"/><text x="72" y="327" class="s">Statut</text>
+    <rect x="130" y="314" width="70" height="18" rx="9" class="btn2"/><text x="136" y="327" class="s">Difficulté</text>
+    <text x="64" y="356" font-weight="bold">Titre de la randonnée</text>
+    <text x="64" y="378" class="s">date et heure de début</text>
+    <text x="64" y="404" class="s">Sentier ........................ nom</text>
+    <text x="64" y="424" class="s">Point de départ ............ nom</text>
+    <text x="64" y="444" class="s">Organisateur ............... nom</text>
+    <text x="64" y="464" class="s">Places restantes ........... n</text>
+    <text x="64" y="494" class="s">(carte entière cliquable → détail)</text>
+  </g>
+  <text x="350" y="410" class="s">… cartes triées par date</text>
+  <circle cx="320" cy="300" r="9" class="note"/><text x="316" y="304" class="nn">3</text>
+  <text x="50" y="530" class="s">1 En-tête et navigation · 2 Filtres (nom du sentier, date, difficulté) · 3 Grille de cartes de randonnées (ouvertes et complètes)</text>
+
+  <!-- ================= B. Détail d'une randonnée ================= -->
+  <text x="20" y="580" class="h">B. Détail d'une randonnée (s'inscrire ; gérer pour l'organisateur et l'administrateur)</text>
+  <rect x="20" y="590" width="1200" height="530" class="frame"/>
+  <rect x="20" y="590" width="1200" height="44" class="bar"/>
+  <text x="38" y="618" class="t" font-weight="bold">▲ Club Cairn</text><text x="170" y="618" class="s">navigation…</text>
+  <text x="1040" y="618" class="t">Nom · Se déconnecter</text>
+  <text x="50" y="666" class="s">← Toutes les randonnées</text>
+  <text x="50" y="694" class="title">Titre de la randonnée</text>
+  <rect x="50" y="704" width="60" height="18" rx="9" class="btn2"/><rect x="116" y="704" width="70" height="18" rx="9" class="btn2"/>
+  <rect x="1060" y="672" width="130" height="32" class="btn"/><text x="1088" y="693" class="w">S'inscrire</text>
+  <circle cx="1196" cy="668" r="9" class="note"/><text x="1192" y="672" class="nn">1</text>
+  <rect x="50" y="734" width="1140" height="28" class="box"/><text x="62" y="753" class="s">Bandeau : « Votre inscription : confirmée / en liste d'attente (position n) » — si déjà inscrit</text>
+
+  <rect x="50" y="772" width="560" height="200" class="box"/>
+  <g class="s">
+    <text x="66" y="798">Date et heure</text><text x="66" y="820">Durée prévue</text><text x="66" y="842">Sentier</text>
+    <text x="66" y="864">Point de départ</text><text x="66" y="886">Point de rencontre</text><text x="66" y="908">Organisateur</text>
+    <text x="66" y="930">Date limite</text><text x="66" y="952">Places (confirmées / capacité, attente)</text>
+  </g>
+  <circle cx="600" cy="776" r="9" class="note"/><text x="596" y="780" class="nn">2</text>
+  <rect x="630" y="772" width="560" height="200" class="map"/>
+  <text x="650" y="796" class="t" font-weight="bold">Carte : tracé du sentier</text>
+  <polyline points="700,920 760,880 820,900 880,840 950,860 1020,810 1100,830" fill="none" stroke="#333" stroke-width="3"/>
+  <circle cx="700" cy="920" r="10" fill="#555"/><text x="696" y="924" class="w" font-size="11">D</text>
+  <circle cx="1040" cy="900" r="10" fill="#222"/><text x="1036" y="904" class="w" font-size="11">R</text>
+  <text x="650" y="962" class="s">D = départ du sentier · R = point de rencontre</text>
+  <circle cx="1180" cy="776" r="9" class="note"/><text x="1176" y="780" class="nn">3</text>
+
+  <rect x="50" y="986" width="1140" height="110" class="box"/>
+  <text x="66" y="1010" class="t" font-weight="bold">Gestion de la randonnée (organisateur de la randonnée ou administrateur)</text>
+  <rect x="860" y="994" width="170" height="26" class="btn"/><text x="872" y="1012" class="w">Annuler la randonnée</text>
+  <rect x="1040" y="994" width="140" height="26" class="btn2"/><text x="1048" y="1012" class="s">Fermer · Rappels (admin)</text>
+  <rect x="66" y="1028" width="700" height="58" class="field"/><text x="78" y="1048" class="s">Tableau des participants : nom, statut, téléphone, personne-ressource</text>
+  <rect x="780" y="1028" width="396" height="58" class="field"/><text x="792" y="1048" class="s">Historique : transition, heure, auteur, motif</text>
+  <circle cx="1180" cy="990" r="9" class="note"/><text x="1176" y="994" class="nn">4</text>
+  <text x="50" y="1112" class="s">1 Action principale (S'inscrire → fenêtre récapitulative) · 2 Informations · 3 Carte · 4 Panneau de gestion (selon le rôle)</text>
+
+  <!-- ================= C. Créer une randonnée ================= -->
+  <text x="20" y="1150" class="h">C. Créer une randonnée (organisateur)</text>
+  <rect x="20" y="1160" width="1200" height="410" class="frame"/>
+  <rect x="20" y="1160" width="1200" height="44" class="bar"/>
+  <text x="38" y="1188" class="t" font-weight="bold">▲ Club Cairn</text><text x="170" y="1188" class="s">navigation…</text>
+  <text x="50" y="1236" class="title">Créer une randonnée</text>
+  <rect x="50" y="1250" width="560" height="300" class="box"/>
+  <text x="66" y="1272" class="t">Sentier</text><rect x="66" y="1278" width="528" height="24" class="field"/><text x="76" y="1294" class="s">Rechercher un sentier…</text>
+  <rect x="66" y="1306" width="528" height="56" class="field"/><text x="76" y="1324" class="s">liste des sentiers de la CCN où la randonnée est permise</text>
+  <text x="66" y="1380" class="t">Titre</text><rect x="66" y="1386" width="528" height="22" class="field"/>
+  <text x="66" y="1424" class="t">Début · Durée · Date limite · Capacité</text>
+  <rect x="66" y="1430" width="125" height="22" class="field"/><rect x="200" y="1430" width="125" height="22" class="field"/>
+  <rect x="334" y="1430" width="125" height="22" class="field"/><rect x="468" y="1430" width="125" height="22" class="field"/>
+  <text x="66" y="1474" class="t">Point de rencontre : coordonnées ou « départ du sentier »</text>
+  <rect x="66" y="1500" width="160" height="30" class="btn"/><text x="82" y="1520" class="w">Créer la randonnée</text>
+  <circle cx="600" cy="1254" r="9" class="note"/><text x="596" y="1258" class="nn">1</text>
+  <rect x="630" y="1250" width="560" height="300" class="map"/>
+  <text x="650" y="1274" class="t" font-weight="bold">Carte du sentier choisi</text>
+  <polyline points="690,1500 760,1450 820,1470 900,1400 980,1420 1060,1360 1140,1380" fill="none" stroke="#333" stroke-width="3"/>
+  <circle cx="690" cy="1500" r="10" fill="#555"/><text x="686" y="1504" class="w" font-size="11">D</text>
+  <circle cx="930" cy="1330" r="10" fill="#222"/><text x="926" y="1334" class="w" font-size="11">R</text>
+  <text x="944" y="1334" class="s">← clic = point de rencontre</text>
+  <circle cx="1180" cy="1254" r="9" class="note"/><text x="1176" y="1258" class="nn">2</text>
+  <text x="50" y="1566" class="s">1 Formulaire (messages d'erreur affichés au-dessus, avec la raison du refus) · 2 Carte interactive (bonus)</text>
+</svg>
