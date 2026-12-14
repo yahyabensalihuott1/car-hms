@@ -22,7 +22,7 @@
 
 ## 2. Résumé
 
-Ce document justifie l'architecture du système complet CAR-HMS : couches et adaptateurs d'infrastructure, mécanismes qui satisfont les attributs de qualité, déploiement par Docker Compose et conception de l'expérience utilisateur. Il s'adresse au professeur, aux correcteurs et à l'équipe de maintenance. L'application (Angular, Spring Boot, PostgreSQL) exécute tous les cas d'utilisation de bout en bout ; les 13 contrats Cucumber réussissent toujours, et la fonctionnalité bonus « Carte de randonnée » est implémentée (section 10).
+Ce document justifie l'architecture du système complet CAR-HMS : couches et adaptateurs d'infrastructure, mécanismes qui satisfont les attributs de qualité, déploiement par Docker Compose et conception de l'expérience utilisateur. Il s'adresse au professeur, aux correcteurs et à l'équipe de maintenance. L'application (Angular, Spring Boot, PostgreSQL) exécute tous les cas d'utilisation de bout en bout ; les 13 contrats Cucumber réussissent toujours, et la fonctionnalité bonus « Carte de randonnée » est implémentée (section 9).
 
 ---
 
@@ -31,7 +31,7 @@ Ce document justifie l'architecture du système complet CAR-HMS : couches et ada
 | Membre | Tâches pour ce livrable | % du travail | Heures |
 | --- | --- | --- | --- |
 | Yahya Bensalih | Infrastructure du backend (persistance, sécurité, adaptateurs Web, services externes, planificateur), Docker Compose, README ; publication du code dans le dépôt | 50 % | _À compléter_ |
-| Mohamed Nefsi | Conception de l'expérience utilisateur (maquette filaire, storyboards), frontend, document du livrable, vidéo de démonstration | 50 % | _À compléter_ |
+| Mohamed Nefsi | Conception de l'expérience utilisateur (maquette filaire, storyboards), frontend, document du livrable | 50 % | _À compléter_ |
 
 Le travail a été réparti également. Comme Yahya Bensalih publie le code dans le dépôt, la plupart des commits sont à son nom ; l'historique ne reflète donc pas à lui seul la contribution de Mohamed Nefsi.
 
@@ -72,7 +72,7 @@ Le travail a été réparti également. Comme Yahya Bensalih publie le code dans
 
 | Modification | Justification |
 | --- | --- |
-| `GeoPoint` (noyau partagé) ; `Hike.meetingPoint` et `effectiveMeetingPoint` ; règle « point de rencontre à au plus 10 km du départ » ; `HikeFactory`, `HikeFacade` et `HikeCreateDto` reçoivent le point de rencontre | Bonus « Carte de randonnée » (section 10). La règle de distance évite un point de rencontre sans rapport avec le sentier. |
+| `GeoPoint` (noyau partagé) ; `Hike.meetingPoint` et `effectiveMeetingPoint` ; règle « point de rencontre à au plus 10 km du départ » ; `HikeFactory`, `HikeFacade` et `HikeCreateDto` reçoivent le point de rencontre | Bonus « Carte de randonnée » (section 9). La règle de distance évite un point de rencontre sans rapport avec le sentier. |
 | `Trail.route` (tracé) et `Trail.refresh(...)` ; `TrailFacade.importTrail` (ajout ou mise à jour par identifiant CCN), `allTrails` ; événements `TrailImported` et `TrailRefreshed` ; `TrailRepository.findByNccId` et `findAll` | Synchronisation de la copie locale avec la CCN (H18) et affichage du tracé. |
 | Port `TrailCatalogService` dans `application.services` ; commande `SynchronizeTrails` | Les données de la CCN viennent d'un service externe déclaré dans la couche application et implémenté dans l'infrastructure. |
 | Saison « hiver » = novembre à avril (au lieu de décembre à mars) | Conformité à l'hypothèse H13 du livrable 1. |
@@ -271,28 +271,7 @@ L'équipe déclare son usage selon les recommandations de <https://llm-guideline
 
 ---
 
-## 8. Démonstration
-
-**Vidéo de démonstration :** _À compléter (lien YouTube, OneDrive ou Google Drive)._
-
-Plan proposé (environ 10 minutes) :
-
-| Temps | Contenu |
-| --- | --- |
-| 0:00 | `docker compose up --build`, conteneurs, URL (application, Mailpit) |
-| 0:45 | Visiteur : parcourir les randonnées, filtres, détail avec carte (bonus) ; accès refusé à une page protégée |
-| 1:45 | Enregistrer un randonneur avec `CAIRN-2026-0005` ; refus du même code ; mineur avec tuteur |
-| 3:00 | Se connecter (refus, puis succès) ; randonnées adaptées à mon niveau ; s'inscrire (récapitulatif, confirmation) ; courriel dans Mailpit |
-| 4:00 | Zoé s'inscrit à une randonnée complète → liste d'attente ; Léa annule → Zoé promue (courriel) ; mettre à jour son profil ; se déconnecter |
-| 5:15 | Organisateur : créer une randonnée (sentier, carte, point de rencontre) ; refus hors saison ; participants ; annuler une randonnée avec motif (courriels) |
-| 6:45 | Administrateur : modifier adhésion et niveau ; enregistrer une certification ; rapport d'utilisation des sentiers ; codes d'invitation |
-| 8:00 | Planificateur : « Fermer maintenant » et fermeture automatique (historique « Système ») ; envoyer les rappels avec avertissement météo |
-| 9:00 | Panne météo (`WEATHER_BASE_URL=http://meteo-injoignable.invalid`) : le rappel part sans avertissement |
-| 9:45 | `./gradlew test` (contrats) et workflow GitHub Actions |
-
----
-
-## 9. Références
+## 8. Références
 
 1. K. Kalala, *Système de gestion des événements de randonnée du Cairn (CAR-HMS) : document des exigences initiales*, CAR-Req-01, SEG 3502, Université d'Ottawa, 2026.
 2. SEG 3502, automne 2026 — énoncés des livrables 1, 2 et 3 ; documents des livrables 1 et 2 du groupe 15.
@@ -309,7 +288,7 @@ Plan proposé (environ 10 minutes) :
 
 ---
 
-## 10. Fonctionnalité bonus : Carte de randonnée
+## 9. Fonctionnalité bonus : Carte de randonnée
 
 **Exigences :**
 - le tracé d'un sentier est affiché sur une carte quand le sentier est présenté ;
